@@ -1,0 +1,701 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Using Design Thinking for SaaS Analytics &amp; Forecasting (10 min)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(128, 125, 120, 1);
+	fill: rgba(128, 125, 120, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(199, 121, 69, 1);
+	fill: rgba(199, 121, 69, 1);
+}
+.highlight-yellow {
+	color: rgba(175, 136, 66, 1);
+	fill: rgba(175, 136, 66, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(174, 96, 133, 1);
+	fill: rgba(174, 96, 133, 1);
+}
+.highlight-red {
+	color: rgba(201, 85, 73, 1);
+	fill: rgba(201, 85, 73, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.highlight-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.highlight-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.highlight-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(232, 242, 250, 1);
+}
+.highlight-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.highlight-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.highlight-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(128, 125, 120, 1);
+	fill: rgba(128, 125, 120, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(199, 121, 69, 1);
+	fill: rgba(199, 121, 69, 1);
+}
+.block-color-yellow {
+	color: rgba(175, 136, 66, 1);
+	fill: rgba(175, 136, 66, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(174, 96, 133, 1);
+	fill: rgba(174, 96, 133, 1);
+}
+.block-color-red {
+	color: rgba(201, 85, 73, 1);
+	fill: rgba(201, 85, 73, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(232, 242, 250, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1dc8f91b-c1fb-81b6-9b14-c7825e53fc92" class="page sans"><header><img class="page-cover-image" src="Saaas_B2B_(2).png" style="object-position:center 50%"/><h1 class="page-title">Using Design Thinking for SaaS Analytics &amp; Forecasting (10 min)</h1><p class="page-description"></p><table class="properties"><tbody><tr class="property-row property-row-text"><th><span class="icon property-icon"><div data-testid="/icons/description_gray.svg" style="width:14px;height:14px;flex-shrink:0;transform:scale(1.2);mask:url(/icons/description_gray.svg?mode=light) no-repeat center;-webkit-mask:url(/icons/description_gray.svg?mode=light) no-repeat center;background-color:rgba(142, 139, 134, 1);fill:rgba(142, 139, 134, 1)"></div></span>Key Deliverables</th><td>Provided  <strong>85% user satisfaction</strong> on the KPI’s - Reduced Error rate, Increased Task Satisfaction</td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/color-palette_gray.svg" style="width:14px;height:14px;display:block"/></span>My Role</th><td><span class="selected-value select-value-color-default">Design Lead</span><span class="selected-value select-value-color-default">End-to-end</span><span class="selected-value select-value-color-default">Prototype</span><span class="selected-value select-value-color-default">UI/UX</span><span class="selected-value select-value-color-default">UX Research</span></td></tr></tbody></table></header><div class="page-body"><h3 id="1dc8f91b-c1fb-8139-bb1c-ec0efa9a23d1" class="">The Brief</h3><p id="2498f91b-c1fb-8011-8cc4-e7d374cf86c5" class="">This project focuses on the design and development of a Sales Management System &amp; Visualization of a tool tailored for a small gift shop (SME), aiming to streamline the daily operations and enhance decision-making processes through efficient data handling and reporting. </p><p id="2498f91b-c1fb-80f0-97b8-fe9725ae6444" class="">The system primarily serves the shop&#x27;s owners and managers by providing tools to<strong> view daily sales reports</strong>, <strong>track inventory status</strong>,<strong> forecast stock levels</strong>, and <strong>generate detailed sales</strong> reports to understand product performance. Additionally, it empowers the users to restock items seamlessly, creating a centralized platform for all business-critical data including inventory management and requesting new stock.</p><hr id="1dc8f91b-c1fb-81ef-a6a1-df3db218d768"/><figure id="2438f91b-c1fb-8016-b00f-dc889ada6fab" class="image"><a href="Saaas-B2B5-ezgif.com-crop.gif"><img style="width:709.984375px" src="Saaas-B2B5-ezgif.com-crop.gif"/></a></figure><p id="1fd8f91b-c1fb-8078-b208-fe8c87ca0190" class="">The main goal of this project is to develop a Minimal Viable Product (MVP) with a clickable prototype, enabling the shop’s stakeholders to experience the usability and functionality of the system before full-scale development. The design is based on<strong> Lean UX principles, </strong>emphasizing iterative testing, continuous user feedback, and rapid prototyping to ensure that the solution meets the users’ needs while being feasible within a defined timeline and budget.</p><h2 id="1dc8f91b-c1fb-8138-b74b-c2339af45928" class="">Results</h2><ul id="1dc8f91b-c1fb-815f-ac25-e11f10ceecf0" class="bulleted-list"><li style="list-style-type:disc">A validated SaaS dashboard prototype solving real B2B pain points for small gift shop owners.</li></ul><ul id="1dc8f91b-c1fb-8167-a64c-ec96cf919c23" class="bulleted-list"><li style="list-style-type:disc">Improved task clarity around daily report viewing, sales trend tracking, and inventory forecasting.</li></ul><ul id="1dc8f91b-c1fb-8145-abf5-dc5b7ba10b9d" class="bulleted-list"><li style="list-style-type:disc">Delivered a scalable visual framework ready to be integrated with future AI-powered insights.</li></ul><ul id="1dc8f91b-c1fb-8100-a195-c150b7205a31" class="bulleted-list"><li style="list-style-type:disc">Built foundational structures like <strong>information architecture, user flows, and task modeling</strong> to support engineering teams.</li></ul><p id="1dc8f91b-c1fb-81a8-ad6a-cc36f9a19733" class="">
+</p><figure id="1e98f91b-c1fb-8010-9352-d612d539b4f7" class="image"><a href="Inventory3.png"><img style="width:710px" src="Inventory3.png"/></a></figure><figure id="1e98f91b-c1fb-8070-a1f5-cc402d787f63" class="image"><a href="Inventory_saas.png"><img style="width:710px" src="Inventory_saas.png"/></a></figure><figure id="1e98f91b-c1fb-8057-8ef3-f70c320ac6fb" class="image"><a href="Restock_Request.png"><img style="width:710px" src="Restock_Request.png"/></a></figure><p id="1dc8f91b-c1fb-8185-acf1-d1155e9f70cf" class="">
+</p><h2 id="2498f91b-c1fb-805b-be43-ec24b00ac1ce" class="">Challenges &amp; Key Decision Making</h2><h3 id="1fd8f91b-c1fb-80cb-8915-c4a23c59ccdd" class="">Project Planning &amp; Management</h3><p id="1fd8f91b-c1fb-80ae-9088-f9508e23bb1d" class="">The project follows a <strong>Design Thinking</strong> approach, emphasizing usability, feasibility, and business viability. Key flows are prioritized to address critical business needs. Usability testing, expert reviews, and business model validation help ensure the system&#x27;s effectiveness.</p><figure id="1fd8f91b-c1fb-808c-a7e9-c93bcd355220" class="image"><a href="6c3b15a0-9d6b-42c1-afea-151ff177f726.png"><img style="width:710px" src="6c3b15a0-9d6b-42c1-afea-151ff177f726.png"/></a></figure><p id="2498f91b-c1fb-80f4-9ad9-c43ba2ac226e" class="">The final goal is to present an MVP that can be tested in the shop environment, providing insights into potential improvements before investing in a full-scale deployment. This case study will outline the design and development process, detailing the methodologies used, challenges faced, and lessons learned throughout the project. </p><p id="24a8f91b-c1fb-809d-a69c-cb374c1c6538" class="">It will also reflect on the project’s success in relation to the defined objectives and provide recommendations for future improvements.</p><figure id="1e98f91b-c1fb-8038-a245-ef5cfe4805d1" class="image"><a href="Saaas_B2B.png"><img style="width:3840px" src="Saaas_B2B.png"/></a></figure><h3 id="1fc8f91b-c1fb-80b9-a1d1-fe925abe8765" class="">Week 1-4: Empathise </h3><p id="24a8f91b-c1fb-80ad-87bb-d1a3567acf27" class=""><strong>Background Research</strong></p><p id="1fd8f91b-c1fb-802b-a1cf-df148402513f" class="">This project began with the intention of creating a digital solution for a small gift shop that lacked the necessary digital infrastructure and was falling behind the competitive market. Due to the absence of technology integration, the shop owner felt they were losing business opportunities due to manual, slow-moving operations, and a lack of effective data collection and management systems. As a result, the shop faced challenges such as inaccurate stock tracking, inefficient sales reporting, and difficulties in decision-making, all of which hindered the shop’s growth and overall performance.<br/><br/>It also focuses on providing an efficient and effective development plan using the<strong> Lean UX Framework </strong>for further development beyond this project’s scope focusing on slowly building for the business goals further broken down into different KPIs.</p><p id="1fd8f91b-c1fb-8042-a22c-ef3af51cfa28" class="">
+</p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="2068f91b-c1fb-80a2-aa01-e0c57852a8ca"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><p id="2068f91b-c1fb-80b3-8e42-db97ad28684a" class=""><strong>Figma Prototype: </strong><mark class="highlight-blue"><strong><a href="https://www.figma.com/proto/6y9Ksb2Nm1QGuYYGROTu3O/IDM-90-_-Final-Major-Project-Kirti-Kirti-23850577?page-id=0%3A1&amp;node-id=6-4351&amp;viewport=708%2C-5380%2C0.36&amp;t=aLxDx1NuCdu8JMQQ-1&amp;scaling=min-zoom&amp;content-scaling=fixed">Click Here</a></strong></mark></p></div></figure><p id="1fd8f91b-c1fb-8044-a0b1-c4fa1665c48e" class=""><strong>Discovering the problem and defining the scope</strong></p><p id="1fd8f91b-c1fb-80a5-a31d-e85515616cde" class="">After doing 35 semi-structured qualitative interviews in the manufacturing and agricultural industries with SMEs (Justy et al., 2023), it was identified that Exogenous drivers have a stronger influence on data analytics adoption while endogenous barriers hold a negative influence.</p><figure id="1fd8f91b-c1fb-80db-862d-d82dad5f739a" class="image"><a href="image%201.png"><img style="width:672px" src="image%201.png"/></a><figcaption>Fig. Endogenous and Exogenous barriers affecting the Data Analytics adoption at SME level (Justy et al., 2023) </figcaption></figure><p id="1fd8f91b-c1fb-805f-a5a6-d13fa4d8e5ce" class=""><strong>Identification of Exogenous and Endogenous Barriers </strong></p><p id="1fd8f91b-c1fb-808b-8ea6-dad27b21c471" class="">Driven by the need to make business management more transparent, logical and accurate. SMEs are looking for data analytics to make better decisions, improve economic management and track operations is shown in the results. “(Justy et al., 2023). Exogenous Factors and Endogenous factors will interact with each other in the process of data analytics adoption in small and medium-sized enterprises, such that environmental, organizational and technological factors may reinforce or reduce the effect of drivers and barriers.</p><figure id="1fd8f91b-c1fb-80d9-8ee2-daacd2787dc5" class="image"><a href="image%202.png"><img style="width:672px" src="image%202.png"/></a></figure><p id="1fd8f91b-c1fb-806f-8472-e2923596596f" class="">“Research shows that there may be interactions between exogenous and endogenous factors within drivers and barriers. From a theoretical perspective, it is coherent with (Johns, 2006) who shows how contextual or environmental opportunities and constraints impact the occurrence of organizational capabilities and behaviors. Empirically, it has also been demonstrated that the factors of Technology-Organization-Environment framework are in fact interdependent in data analytics adoption (Maroufkhani et al., 2022). Our results show that exogenous drivers of SMEs may trigger the<br/>emergence of endogenous drivers. In certain cases, exogenous drivers may initiate a process of organizational introspection whereby SMEs become aware of the need to solve specific operational and strategic problems through the adoption of data analytics. Exogenous drivers may support and reinforce endogenous drivers. Similarly, exogenous and endogenous barriers may also interact during data analytics adoption. For instance, SMEs suffer from a lack of data analytics skills, as well as a shortage of qualified people on the job market. Therefore, we call for more research on the interactions between exogenous and endogenous factors in data analytics adoption, especially for SMEs.”</p><p id="1fd8f91b-c1fb-8065-b808-c0c6c8be9f1d" class=""><strong>Drivers and Barriers</strong></p><figure id="1fd8f91b-c1fb-8011-bf5a-e663b66022bb" class="image"><a href="image%203.png"><img style="width:384px" src="image%203.png"/></a></figure><figure id="1fd8f91b-c1fb-8031-86bb-fd1e58ea369a" class="image"><a href="image%204.png"><img style="width:2760px" src="image%204.png"/></a></figure><p id="1fd8f91b-c1fb-8037-bc72-de26641ecc6f" class="">
+</p><p id="1fd8f91b-c1fb-8066-8e14-d654cab12076" class="">The list of people interviewed the industry and their status.</p><figure id="1dc8f91b-c1fb-81e0-966d-ea7931a3f592" class="image"><a href="Screenshot_2025-04-21_191826.png"><img style="width:672px" src="Screenshot_2025-04-21_191826.png"/></a></figure><h3 id="1dc8f91b-c1fb-8150-916f-d8648584d2b2" class="">Week 3-4: Defining the problem</h3><p id="24a8f91b-c1fb-805f-a8bb-ddd158937910" class="">One in depth Hierarichal task analysis was conducted in this phase. The objective was to design a <strong>user-centred analytics dashboard</strong> that allows small retail business owners to:</p><ul id="1dc8f91b-c1fb-8139-b568-c2f8b394ea06" class="bulleted-list"><li style="list-style-type:disc">Monitor real-time sales and cash flow</li></ul><ul id="1dc8f91b-c1fb-8188-8e34-c66e45435346" class="bulleted-list"><li style="list-style-type:disc">Forecast inventory requirements</li></ul><ul id="1dc8f91b-c1fb-8190-88e8-d5221b779f18" class="bulleted-list"><li style="list-style-type:disc">Identify seasonal or product-based trends</li></ul><ul id="1dc8f91b-c1fb-81ce-b3a8-df8fafce849c" class="bulleted-list"><li style="list-style-type:disc">Generate visually intuitive reports for marketing and planning</li></ul><ul id="1dc8f91b-c1fb-813b-ab41-ef8a5ce0bcf0" class="bulleted-list"><li style="list-style-type:disc">Do all this via an intuitive, non-cluttered interface tailored for B2B non-tech users</li></ul><p id="1dc8f91b-c1fb-815c-b028-cb94dfbe7bb4" class="">This dashboard was envisioned as the front-end layer of a broader SaaS ecosystem that integrates PoS, CRM, and inventory.</p><p id="1fc8f91b-c1fb-809e-991e-d846ee0fedab" class=""><strong>Hierarichal Task Analysis - </strong></p><p id="1fe8f91b-c1fb-80ed-bc47-de7864fca8c7" class="">Created a <strong>Hierarchical Task Analysis (HTA)</strong> to map feature hierarchy and workflow.</p><ol type="1" id="1fc8f91b-c1fb-8075-a70d-e42cfb1511d1" class="numbered-list" start="1"><li><strong>Sales and Register at opening of the tores</strong></li></ol><figure id="1fc8f91b-c1fb-8008-998b-cfcf99d4e73c" class="image"><a href="Frame_6325.png"><img style="width:5604px" src="Frame_6325.png"/></a></figure><p id="1fe8f91b-c1fb-80bd-aadb-cdc323f180d6" class="">
+</p><p id="1fe8f91b-c1fb-80bb-8518-cff179104852" class=""><strong>2. Inventory Management (Warehouse) - </strong></p><figure id="1fe8f91b-c1fb-8022-83e0-f4c9f318237b" class="image"><a href="Frame_6326.png"><img style="width:5604px" src="Frame_6326.png"/></a><figcaption>Cognitive Mapping for Report Generation Part of the application </figcaption></figure><p id="1fe8f91b-c1fb-80b9-9b69-eda439b88214" class=""><strong>3. Data Collection &amp; Integration - </strong></p><figure id="1fe8f91b-c1fb-8048-9d9e-d993801868c8" class="image"><a href="Frame_6327.png"><img style="width:709.9874877929688px" src="Frame_6327.png"/></a></figure><p id="1fe8f91b-c1fb-8062-81f8-d1e9c34897fb" class=""><strong>4. Data Analytics &amp; Forecasting - </strong></p><figure id="1fe8f91b-c1fb-8033-8d71-d03058d9a57e" class="image"><a href="Frame_6328.png"><img style="width:709.9874877929688px" src="Frame_6328.png"/></a></figure><p id="1fe8f91b-c1fb-805b-81ba-cd4fb85b8e82" class=""><strong>5. Report Generation &amp; Marketing Integration - </strong></p><figure id="1fe8f91b-c1fb-800a-b9ad-ebb05eaa3c01" class="image"><a href="Frame_6329.png"><img style="width:709.9874877929688px" src="Frame_6329.png"/></a></figure><p id="1dc8f91b-c1fb-8133-89b5-c68965686d7c" class=""><strong>User Flows</strong></p><p id="24a8f91b-c1fb-80cd-a009-dc81f6bfda2a" class="">The project focuses on the UI/UX part of the full product cycle of designing and development of an Sales and Inventory Management System for a small gift shop which includes:</p><p id="1fe8f91b-c1fb-807d-a48a-d20a1e102475" class=""><strong>Key Features of the Saas Solution</strong></p><p id="1fe8f91b-c1fb-80b8-8517-c4bf532612ff" class="">i.<em> </em><em><strong>View Daily Sales Report:</strong></em> Providing the user with an overview of daily sales, categorized by different types of products (Music, Gifts, Toys, Books). This allows the manager to understand which products are performing well and which are underperforming.</p><figure id="1fc8f91b-c1fb-80e7-bee7-d6878179f00a" class="image"><a href="Screenshot_2025-05-23_121415.png"><img style="width:720px" src="Screenshot_2025-05-23_121415.png"/></a></figure><p id="1fe8f91b-c1fb-8018-8d3c-eaf5797c3532" class="">ii. <em><strong>Check Inventory Status:</strong></em><strong> </strong>Enabling the manager to monitor the stock levels in real-time, helping to ensure that products are always available for customers. This flow also includes an option to restock items that are low in stock.</p><figure id="1fc8f91b-c1fb-80c0-9e94-e4e14f9b9710" class="image"><a href="Screenshot_2025-05-23_121435.png"><img style="width:720px" src="Screenshot_2025-05-23_121435.png"/></a></figure><p id="1fe8f91b-c1fb-8064-bf33-dbbe98047711" class="">iii. <em><strong>Forecast Stock for Next Week:</strong></em><strong> </strong>Using sales data, this feature generates predictions for future stock requirements, helping the manager prepare for high-demand periods and ensuring the business can meet customer needs.</p><figure id="1fc8f91b-c1fb-8000-a0f0-cb823cea1ee9" class="image"><a href="Screenshot_2025-05-23_121448.png"><img style="width:768px" src="Screenshot_2025-05-23_121448.png"/></a></figure><p id="1fe8f91b-c1fb-800f-b5a9-f5be708e5236" class="">iv. <em><strong>View Top and Least Selling Products:</strong></em><em> </em>Offering a quick overview of product performance, this flow allows the manager to identify items that are moving quickly and those that are not, helping to optimize inventory and sales strategies.</p><p id="1fe8f91b-c1fb-8016-8b55-cde1f3bd99ea" class="">
+</p><p id="1fe8f91b-c1fb-8058-9a10-e91bda4f1f5b" class="">v. <em><strong>Create/Visualize and Download Sales Reports:</strong></em> This flow provides the ability to generate detailed sales reports for both daily and weekly periods. These reports can be downloaded for further analysis or shared with stakeholders.</p><p id="1fe8f91b-c1fb-8035-8bb8-eba73c2ac35a" class=""><strong>UX Strategy </strong></p><p id="1fe8f91b-c1fb-80ae-a184-d51980a7513f" class="">At this point the depth of the problem and the scope was defined and understood which required implementation of UX strategy. </p><p id="24a8f91b-c1fb-8030-8e15-f2332454b72f" class="">After doing the heavy-lifting on research, problem space, business goals, KPIs, and scoping it clearly to forecasting, reporting, and visualization for small gift shop businesses. This is the right time to strategize the development and align your next steps. </p><p id="24a8f91b-c1fb-8054-a60d-c2a9dc940eee" class="">To start the development we can start by going back to our<strong> business goals</strong> of the problem statement. Since the focus of this project is around Forecasting, Visualization and Reporting. We will be focusing on point <strong>4 &amp; 5 of task modelling</strong> done previously. </p><figure id="1fe8f91b-c1fb-80e5-bfe7-e5b036798115" class="image"><a href="UX_Strategy.png"><img style="width:710px" src="UX_Strategy.png"/></a></figure><p id="1fe8f91b-c1fb-800f-87f5-f765385775b3" class="">
+</p><p id="1fe8f91b-c1fb-8021-b6be-e6a32e1328a6" class=""><strong>Vision:  </strong>Integrate technology and utilize the full potential for betterment of the business.</p><p id="1fe8f91b-c1fb-803a-8bc1-dc86d8c62f7a" class=""><strong>Goals: </strong>Defined core <strong>KPIs and business goals</strong>:<div class="indented"><ul id="1fe8f91b-c1fb-80bb-b5dd-f685d312cc9f" class="bulleted-list"><li style="list-style-type:disc">Primary: Sales overview, inventory alerts, top-selling products</li></ul><ul id="1fe8f91b-c1fb-80d0-906f-fc602637cb05" class="bulleted-list"><li style="list-style-type:disc">Secondary: Forecast accuracy, category performance</li></ul></div></p><figure id="1fe8f91b-c1fb-80d2-b443-d4bed5fd9fe0" class="image"><a href="Goals.png"><img style="width:709.9750366210938px" src="Goals.png"/></a></figure><p id="1fe8f91b-c1fb-80ca-b954-cfeb806310ce" class=""><strong>Plan: </strong>Following is the breakdown of the implementation of the strategy depending on the level of UX Maturity in the SME. As from our research we can say that <strong>most of these companies are at maturity Level 1. </strong></p><p id="24a8f91b-c1fb-80b8-b0bb-fef547fd5af1" class="">Following is the Lean UX Approach that should be implemented to be able to generate quick prototypes, test and get feedbacks.</p><p id="1fe8f91b-c1fb-8033-b67e-dcf58b164ae8" class="">Following is the<strong> 8 Weeks Lean UX framework</strong> broken down over weeks which can be implemented on each phase. </p><p id="1fe8f91b-c1fb-80cf-b5bc-ea2df686079f" class="">
+</p><figure id="1dc8f91b-c1fb-812b-b7f1-eb1edc0dd439" class="image"><a href="lean_ux.png"><img style="width:672px" src="lean_ux.png"/></a></figure><figure id="1dc8f91b-c1fb-818a-af6e-e1f6f5d5168d" class="image"><a href="IA_saas.png"><img style="width:624px" src="IA_saas.png"/></a><figcaption>Information Architecture for Analytics part of the application</figcaption></figure><ul id="1dc8f91b-c1fb-81a2-9935-c151dfa0faa2" class="bulleted-list"><li style="list-style-type:disc">Developed <strong>core user flows</strong> such as:<ul id="1dc8f91b-c1fb-8184-9959-e7a251224b79" class="bulleted-list"><li style="list-style-type:circle">View daily/weekly/monthly reports</li></ul><ul id="1dc8f91b-c1fb-818b-9a7d-caca388a94b5" class="bulleted-list"><li style="list-style-type:circle">Forecast upcoming festival stock</li></ul><ul id="1dc8f91b-c1fb-814f-86b1-d1ba031c7804" class="bulleted-list"><li style="list-style-type:circle">Track sales via payment methods (cash/card/credit)</li></ul><ul id="1dc8f91b-c1fb-812d-8967-d21f46a3746a" class="bulleted-list"><li style="list-style-type:circle">View customer purchase patterns</li></ul></li></ul><ul id="1dc8f91b-c1fb-81d1-9ac5-d5274f400ea0" class="bulleted-list"><li style="list-style-type:disc">Designed <strong>visualizations</strong> using trends, proportions, and comparisons (line charts, bar graphs, pie charts).</li></ul><ul id="1dc8f91b-c1fb-8164-b14c-c9ad5129e190" class="bulleted-list"><li style="list-style-type:disc">Created responsive <strong>dashboard UI prototypes</strong> focused on clarity, legibility, and ease of interaction.<figure id="24a8f91b-c1fb-80f2-a795-db056303f1a4" class="image" style="text-align:right"><a href="Frame_6321.png"><img style="width:672px" src="Frame_6321.png"/></a></figure><h3 id="1dc8f91b-c1fb-814b-8de9-dbf2b223a523" class=""><strong>Week 5-6 Prototype</strong></h3><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="24a8f91b-c1fb-804a-8849-cd44f5036af2"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><p id="24a8f91b-c1fb-8025-8ac0-e73298c784d8" class=""><strong>Figma Prototype: </strong><mark class="highlight-blue"><strong><a href="https://www.figma.com/proto/6y9Ksb2Nm1QGuYYGROTu3O/IDM-90-_-Final-Major-Project-Kirti-Kirti-23850577?page-id=0%3A1&amp;node-id=6-4351&amp;viewport=708%2C-5380%2C0.36&amp;t=aLxDx1NuCdu8JMQQ-1&amp;scaling=min-zoom&amp;content-scaling=fixed">Click Here</a></strong></mark></p></div></figure><figure id="24a8f91b-c1fb-80e1-89a2-cb29116e1ba1" class="image"><a href="A4_-_2.png"><img style="width:720px" src="A4_-_2.png"/></a></figure><p id="24a8f91b-c1fb-8036-9900-f653a1ba5d45" class=""><strong>Wireframes</strong></p><figure id="24a8f91b-c1fb-80b0-a083-f9a28eaa2fd4" class="image"><a href="Frame_1000004649_(5).png"><img style="width:681.984375px" src="Frame_1000004649_(5).png"/></a></figure><p id="24a8f91b-c1fb-8038-8779-e4d809e03c4f" class=""><strong>Hi-fidelity</strong></p><figure id="24a8f91b-c1fb-809a-9e1d-cbdbf5eb9109" class="image"><a href="Design_System_(1).png"><img style="width:8902px" src="Design_System_(1).png"/></a></figure><p id="24a8f91b-c1fb-806e-9e01-d10a9c72fe80" class="">Visual Screens</p><figure id="24a8f91b-c1fb-801b-93db-f70675c3081f" class="image"><a href="Frame_6319.png"><img style="width:681.984375px" src="Frame_6319.png"/></a></figure></li></ul><h3 id="1dc8f91b-c1fb-8125-88a8-c8740a18e4de" class="">Week 6-8 Testing and Iteration</h3><ul id="1dc8f91b-c1fb-8133-a0be-db39b4fc68fb" class="bulleted-list"><li style="list-style-type:disc">Conducted <strong>usability testing</strong> using rapid low-fi and hi-fi prototypes.</li></ul><ul id="1dc8f91b-c1fb-8143-97d7-ce8f2386f4a8" class="bulleted-list"><li style="list-style-type:disc">Used feedback to refine navigation, labeling, and filter options.</li></ul><ul id="1dc8f91b-c1fb-81cb-bd8b-ebf492eedd49" class="bulleted-list"><li style="list-style-type:disc">Identified low-friction improvements for future agile iterations (e.g., customizable report templates, saved filters).</li></ul><figure id="1fc8f91b-c1fb-8086-86c9-e2358a635065" class="image"><a href="Frame_5831.png"><img style="width:624px" src="Frame_5831.png"/></a></figure><p id="1fc8f91b-c1fb-80de-a386-c631749bc84c" class=""><strong>Task Completion Rate:</strong></p><p id="1fc8f91b-c1fb-8045-b06d-c8cd67b8a8ec" class="">Most tasks are generally well-implemented, with all having completion rates above 80%.</p><p id="1fc8f91b-c1fb-805b-9d9b-fe0fdf94677a" class="">The lowest completion rate is for &quot;Check products low on stock&quot; (80%), which could indicate a potential issue with accessibility or clarity in the design for that particular task.</p><div id="24c8f91b-c1fb-8061-9c91-daa6f0a5f323" class="column-list"><div id="24c8f91b-c1fb-80ff-9ef7-de571a9a5b4a" style="width:50%" class="column"><figure id="24c8f91b-c1fb-803d-80f1-d2e0aa5e92ab" class="image"><a href="WhatsApp_Image_2025-05-01_at_11.00.56_72ae9c15.jpg"><img style="width:709.9874877929688px" src="WhatsApp_Image_2025-05-01_at_11.00.56_72ae9c15.jpg"/></a></figure></div><div id="24c8f91b-c1fb-806d-b5b4-df2f0f5a59b6" style="width:50%" class="column"><figure id="24c8f91b-c1fb-8066-a931-eda085d61fdd" class="image"><a href="WhatsApp_Image_2025-05-01_at_11.00.56_31eeec19.jpg"><img style="width:709.9874877929688px" src="WhatsApp_Image_2025-05-01_at_11.00.56_31eeec19.jpg"/></a></figure></div></div><p id="1fc8f91b-c1fb-8052-baef-ea14fff4e90f" class=""><strong>Qualitative Feedback from the user:</strong><div class="indented"><p id="1fc8f91b-c1fb-80d2-ac25-e0687e0265bf" class=""><em>&quot;I was able to complete the task without any issues, everything seemed straightforward.&quot;</em></p><p id="1fc8f91b-c1fb-80b2-8b89-c11f15b460f8" class=""><em>&quot;It took me a moment to figure out where the report was, but once I found it, it was easy to download.&quot;</em></p><p id="1fc8f91b-c1fb-80cf-9f2b-d8eda9cb6640" class=""><em>“It was pretty straightforward where i can see a report.”</em></p><p id="1fc8f91b-c1fb-806e-819f-f7a8410ffb5e" class=""><em>“Its really helpful to have all the feature available on the dashboard at one place. Its so much convenient.”</em></p></div></p><figure id="1fc8f91b-c1fb-8094-9596-fa84b551990d" class="image"><a href="Table.png"><img style="width:624px" src="Table.png"/></a></figure><p id="1fc8f91b-c1fb-806f-8766-c84911eb5c31" class=""><strong>Error Rate:</strong></p><p id="1fc8f91b-c1fb-80bb-9b57-d7eef986bfea" class="">The highest error rate is for &quot;Check products low on stock&quot; (20%), suggesting that users may be encountering difficulties with this function—perhaps it&#x27;s hard to find or there is confusion in navigating the feature.</p><p id="1fc8f91b-c1fb-8092-b096-c35f2ac52443" class="">The &quot;Download this week&#x27;s report&quot; task also shows a relatively higher error rate (15%), which might indicate that the report download process is slightly complicated or requires further clarity.</p><p id="1fc8f91b-c1fb-80af-aa63-eb6239bd157a" class=""><strong>Feedback from the user:</strong><div class="indented"><p id="1fc8f91b-c1fb-8093-91b5-e9f8c4fd492d" class=""><em>&quot;I couldn’t find the option to check low stock, it took a few minutes to locate it.&quot;</em></p><p id="1fc8f91b-c1fb-80bd-846e-e53ec92e71a6" class=""><em>&quot;I made an error when trying to add a new product to the inventory because the form didn’t indicate if I was missing required fields.&quot;</em></p></div></p><p id="1fc8f91b-c1fb-8010-8449-c9c4a1adcdc8" class=""><strong>Time on Task:</strong></p><p id="1fc8f91b-c1fb-80e1-9327-c62ef72a3fe1" class="">Tasks like &quot;Check daily sale&quot; (1 minute) and &quot;Check products low on stock&quot; (1.5 minutes) are relatively fast, indicating that these tasks are simpler or the design is intuitive for those actions.</p><p id="1fc8f91b-c1fb-805d-8458-d13c82f4aaec" class="">&quot;Add new product to inventory&quot; takes the longest time (3 minutes), which could indicate a more complex process or more steps involved, and perhaps a need for streamlining or simplifying the process to save time.</p><p id="1fc8f91b-c1fb-8071-8197-e953c07f50ad" class=""><strong>Feedback from the user:</strong><div class="indented"><p id="1fc8f91b-c1fb-805c-9382-cf74665c7478" class=""><em>&quot;It took me a while to add the product because I had to fill in a lot of details. A quicker form would make it easier.&quot;</em></p><p id="1fc8f91b-c1fb-8019-b2ac-d32af6fded50" class=""><em>&quot;Checking daily sales was quick and simple. The information I needed was right there.&quot;</em></p></div></p><p id="1fc8f91b-c1fb-80ea-a6fa-f57c5b93ea79" class="">
+</p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="1fc8f91b-c1fb-8017-9843-ef82e26fa4e6"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><p id="1fc8f91b-c1fb-8084-a47c-d8b0a7959998" class="">As this was a demonstration the impact of the product is measured with the success of tasks performed the error rate and task completion rate.</p></div></figure><h3 id="1dc8f91b-c1fb-8144-81a6-d7dbdbad3011" class=""><strong>Reflection</strong></h3><p id="1dc8f91b-c1fb-81c4-a710-ea616b3ff920" class=""><strong>Strategic Impact &amp; Product Thinking</strong></p><p id="1dc8f91b-c1fb-814a-86f3-f053448c1861" class="">This project was a turning point in developing my <strong>strategic UX mindset</strong>, bridging the gap between user-centred design and business-driven product thinking. While the core challenge appeared to be data visualization for small retailers, the deeper value emerged in understanding <strong>how data transforms into business insight</strong>—especially for <strong>B2B SaaS</strong> products serving underserved markets and how smooth can the transition be from no tech to accepting technology 4.0 movement.</p><p id="1dc8f91b-c1fb-81fa-928a-e4598659dc1a" class=""><br/>This project lays the foundation for a scalable, insight-driven B2B SaaS product designed to empower small retail businesses—such as gift shops—to transition from manual, spreadsheet-based operations into intelligent, data-enabled platforms. To ensure long-term adoption and real business value, UX strategy rooted in <strong>Lean UX principles</strong>, emphasizing rapid experimentation, user collaboration, and continuous feedback keeping in mind the business goals broken down into Primary, Secondary and Tertiary KPIs to make SMART goals. <br/></p><p id="1dc8f91b-c1fb-8127-80fb-f7e85bf139e7" class=""> </p><figure id="1dc8f91b-c1fb-8134-8a02-ce3229d1f967" class="image"><a href="BG_1.png"><img style="width:709.9750366210938px" src="BG_1.png"/></a></figure><p id="1dc8f91b-c1fb-818a-b65f-f18112f57919" class="">
+</p><p id="1dc8f91b-c1fb-8115-bb11-fd2170c8d605" class=""><strong>8 Weeks Lean UX Framework for technology adaptation &amp; implementation. </strong>The implementation would also depend on the maturity level of the organization.<br/></p><p id="1dc8f91b-c1fb-8134-8999-fe68beb9a50d" class=""><strong>Next Steps</strong></p><ul id="1dc8f91b-c1fb-81f8-9f9e-e73e9573d9a0" class="bulleted-list"><li style="list-style-type:disc">Integrate live data sources or Kaggle datasets to simulate real analytics use cases.</li></ul><ul id="1dc8f91b-c1fb-8133-96f4-d986e18de46b" class="bulleted-list"><li style="list-style-type:disc">Develop an MVP with interactive charts, drag-and-drop report builder, and real-time updates.</li></ul><ul id="1dc8f91b-c1fb-8157-898f-e435e652f0a2" class="bulleted-list"><li style="list-style-type:disc">Explore partnerships with local retail SaaS resellers or start-up incubators for B2B market fit.</li></ul><hr id="24a8f91b-c1fb-8010-8904-f3f92e02603c"/><p id="1dc8f91b-c1fb-81f2-8bfa-f2f45df0cca5" class="">Thanks for reading. Check out other case studies in My Projects.</p><p id="1dc8f91b-c1fb-813f-8d52-ce5b3d4cbc07" class="">
+</p><p id="1dc8f91b-c1fb-8132-b8cb-ef4112be946a" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
